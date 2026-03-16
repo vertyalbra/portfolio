@@ -1,45 +1,514 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>Welcome to My Portfolio</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verty Albra — Software & Interface Developer</title>
+
+    <style>
+      :root {
+        --bg: #f9faf7;
+        --text: #2d2d2d;
+        --text-mute: #5f6b6d;
+        --green: #2e5c48;
+        --green-dk: #1f3e30;
+        --green-lt: #3f7660;
+        --border: #e0e8e4;
+        --shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        --shadow-hv: 0 12px 28px rgba(0, 0, 0, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.62;
+      }
+
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 2.2rem;
+      }
+
+      /* ─── Navbar ─── */
+      .navbar {
+        position: sticky;
+        top: 0;
+        background: rgba(249, 250, 247, 0.94);
+        backdrop-filter: blur(14px);
+        z-index: 900;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.4rem 0;
+      }
+
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 650;
+        color: var(--green);
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.6rem;
+      }
+
+      .nav-links a {
+        color: var(--text-mute);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.97rem;
+        transition: color 0.24s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--green);
+      }
+
+      /* ─── Hero ─── */
+      .hero {
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        padding: 10rem 0 12rem;
+      }
+
+      .hero-content {
+        max-width: 660px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.6rem, 8vw, 6.2rem);
+        font-weight: 700;
+        line-height: 0.94;
+        letter-spacing: -0.035em;
+        margin-bottom: 1.1rem;
+      }
+
+      .hero .role {
+        font-size: 1.9rem;
+        font-weight: 400;
+        color: var(--green);
+        margin-bottom: 2rem;
+      }
+
+      .hero .tagline {
+        font-size: 1.28rem;
+        color: var(--text-mute);
+        max-width: 580px;
+        margin-bottom: 2.8rem;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1.4rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.95rem 2rem;
+        border-radius: 9px;
+        font-weight: 530;
+        text-decoration: none;
+        transition: all 0.26s ease;
+        border: 1px solid transparent;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--green-dk);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hv);
+      }
+
+      .btn-outline {
+        color: var(--green);
+        border-color: var(--green-lt);
+        background: transparent;
+      }
+
+      .btn-outline:hover {
+        background: var(--green);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* ─── Sections ─── */
+      section {
+        padding: 11rem 0;
+      }
+
+      h2 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-bottom: 3.5rem;
+        text-align: center;
+        color: var(--text);
+      }
+
+      /* About */
+      .about-content {
+        max-width: 760px;
+        margin: 0 auto;
+        font-size: 1.18rem;
+        color: var(--text-mute);
+        text-align: center;
+      }
+
+      .about-content p {
+        margin-bottom: 1.8rem;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.8rem;
+      }
+
+      .skill-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem 1.9rem;
+        transition: all 0.28s ease;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow-hv);
+        border-color: var(--green-lt);
+      }
+
+      .skill-card h3 {
+        font-size: 1.32rem;
+        color: var(--green);
+        margin-bottom: 1.3rem;
+      }
+
+      .skill-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        font-size: 1.07rem;
+        color: var(--text-mute);
+      }
+
+      /* Projects */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 2.2rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hv);
+        border-color: var(--green-lt);
+      }
+
+      .project-body {
+        padding: 2.2rem 2rem;
+      }
+
+      .project-body h3 {
+        font-size: 1.48rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+      }
+
+      .project-body p {
+        color: var(--text-mute);
+        font-size: 1.07rem;
+      }
+
+      /* Contact */
+      .contact-content {
+        text-align: center;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 2.2rem;
+        margin-top: 2.8rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-links a {
+        color: var(--green);
+        font-weight: 500;
+        font-size: 1.18rem;
+        text-decoration: none;
+        padding: 0.7rem 1.6rem;
+        border-radius: 9px;
+        border: 1px solid var(--green-lt);
+        transition: all 0.26s ease;
+      }
+
+      .contact-links a:hover {
+        background: var(--green);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      footer {
+        padding: 5rem 0 3rem;
+        text-align: center;
+        color: var(--text-mute);
+        font-size: 0.96rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* ─── Responsive ─── */
+      @media (max-width: 780px) {
+        .nav-links {
+          gap: 1.8rem;
+        }
+        h2 {
+          font-size: 2.4rem;
+        }
+        .hero {
+          padding: 7rem 0 9rem;
+        }
+        section {
+          padding: 7rem 0;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .nav-inner {
+          flex-direction: column;
+          gap: 1.4rem;
+        }
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 1.3rem;
+        }
+        .btn-group {
+          flex-direction: column;
+          width: 100%;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-inner">
+          <div class="logo">Verty Albra</div>
+          <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Verty Albra</h1>
+          <div class="role">Software Developer & UI/UX Enthusiast</div>
+          <p class="tagline">
+            A developer exploring systems, patterns, and thoughtful digital
+            experiences.
+          </p>
+
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+              >GitHub</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="about">
-        <h2>About Me</h2>
-        <p>Hello! I am a web developer with a passion for creating beautiful and functional websites.</p>
+      <div class="container">
+        <h2>About</h2>
+        <div class="about-content">
+          <p>
+            I’m a Norwegian developer and designer, naturally curious about how
+            systems — both technical and human — work. I love observing patterns
+            and finding elegant, minimal solutions, whether in code or in
+            digital interfaces.
+          </p>
+          <p>
+            My fascination with human behavior led me to explore UI/UX design,
+            combining analytical thinking with empathy to create interfaces that
+            are simple, intuitive, and thoughtful.
+          </p>
+          <p>
+            Outside of coding and design, I enjoy long walks in nature,
+            journaling ideas, and experimenting with small projects that
+            challenge my perspective. I believe that both software and life are
+            better when approached with balance, patience, and a keen eye for
+            detail.
+          </p>
+          <p>
+            Every project I take on is an opportunity to create something
+            meaningful, clean, and quietly powerful.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <ul>
+              <li>Python</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Tools</h3>
+            <ul>
+              <li>Git</li>
+              <li>Linux</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Design</h3>
+            <ul>
+              <li>UI Design</li>
+              <li>UX Thinking</li>
+              <li>Interface Prototyping</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Concepts</h3>
+            <ul>
+              <li>Algorithms</li>
+              <li>System Design</li>
+              <li>Pattern Recognition</li>
+              <li>User-Centered Design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="projects">
-        <h2>My Projects</h2>
-        <ul>
-            <li><h3>Project 1</h3><p>Description of project 1.</p></li>
-            <li><h3>Project 2</h3><p>Description of project 2.</p></li>
-            <li><h3>Project 3</h3><p>Description of project 3.</p></li>
-        </ul>
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-body">
+              <h3>pattern-lab</h3>
+              <p>Experiments with pattern recognition and algorithms.</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-body">
+              <h3>logic-garden</h3>
+              <p>Small elegant programming solutions.</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-body">
+              <h3>silent-systems</h3>
+              <p>Minimal software systems focused on clarity and efficiency.</p>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-body">
+              <h3>nordic-interface</h3>
+              <p>
+                A UI/UX design exploration focused on minimalist interface
+                design and usability inspired by Scandinavian design principles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
-        <h2>Contact Me</h2>
-        <p>You can reach me at myemail@example.com</p>
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="contact-content">
+          <p>
+            Feel free to reach out if you’d like to discuss a project, share
+            ideas, or just say hello.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:vertyalbra@gmail.com">vertyalbra@gmail.com</a>
+            <a href="https://github.com" target="_blank" rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 vertyalbra. All rights reserved.</p>
+      <div class="container">© Verty Albra</div>
     </footer>
-</body>
+  </body>
 </html>
